@@ -215,7 +215,7 @@
       box.className = "wb-analyze err";
       box.innerHTML =
         '<div class="wb-an-row"><b>暂时没读到结果</b><button class="wb-chip" data-action="retry">重试</button></div>' +
-        "<p>" + escapeHtml(a.message || "已先用演示内容，你可以继续体验。") + "</p>";
+        "<p>" + escapeHtml(a.message || "视频分析服务暂不可用，请稍后重试。") + "</p>";
     } else {
       box.hidden = true;
     }
