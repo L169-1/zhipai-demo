@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>window.ZP_API_BASE = 'https://d3fd38b88cb3a1.app.lhr.life';</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>智拍 · 手机体验版</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="logo">智</span><span>智拍</span><span class="chip">手机体验版</span></div>
+      <button class="pill" id="subBtn">订阅：关</button>
+    </header>
+
+    <main id="viewWrap">
+      <!-- 首页 -->
+      <section class="screen show" id="v-home">
+        <div class="hero">
+          <p class="eyebrow">ZHIPAI</p>
+          <h1>拍得更好，<br><span class="grad">学得更快</span></h1>
+          <p class="lead">拍照有人教你怎么摆、什么时候按快门；想学的视频，拆成能照着练的步骤。</p>
+        </div>
+        <div class="status-grid">
+          <div class="stat"><b id="st-photo">3</b><span>拍照剩余次数</span></div>
+          <div class="stat"><b id="st-credits">0</b><span>拆解积分</span></div>
+          <div class="stat"><b id="st-sub">未订阅</b><span>会员状态</span></div>
+        </div>
+        <button class="entry" id="goPhoto">
+          <span class="entry-ico">📷</span>
+          <span class="entry-txt"><b>拍照指导</b><small>实时匹配度 · 免费 3 次 / 看广告解锁</small></span>
+          <span class="entry-arrow">→</span>
+        </button>
+        <button class="entry" id="goVideo">
+          <span class="entry-ico">🎬</span>
+          <span class="entry-txt"><b>视频学习</b><small>拆解想学的视频 · 订阅可用 · 每次 1 积分</small></span>
+          <span class="entry-arrow">→</span>
+        </button>
+        <a class="entry" href="workbench.html" id="goWorkbench">
+          <span class="entry-ico">🎞️</span>
+          <span class="entry-txt"><b>视频工作台</b><small>上传视频 → 拆解 → 剪辑，一条流程做完</small></span>
+          <span class="entry-arrow">→</span>
+        </a>
+        <p class="foot-note">演示版：支付为模拟；照片画质提示为演示评估；视频拆解可连本机服务真实运行。</p>
+      </section>
+
+      <!-- 拍照指导 -->
+      <section class="screen" id="v-photo">
+        <div class="subhead"><button class="back" data-back="home">←</button><h2>拍照指导</h2><span class="pill" id="photoQuota">剩余 3</span></div>
+        <div class="viewfinder" id="viewfinder">
+          <video id="photoVideo" class="vf-video" playsinline autoplay muted></video>
+          <div class="vf-grid"></div>
+          <div class="vf-top"><span class="dot-live" id="vfDot"></span><span id="vfStatus">正在打开相机…</span></div>
+          <div class="vf-guide" id="guideText">把人物放在画面中间，稍稍抬高手机</div>
+          <div class="vf-loading" id="vfLoading">
+            <span class="spinner"></span>
+            <p>正在打开相机…</p>
+          </div>
+          <div class="vf-error hidden" id="vfError">
+            <div class="vf-error-ico">📷</div>
+            <h3 id="vfErrorTitle">相机打不开</h3>
+            <p id="vfErrorMsg">这里会说明原因和处理办法。</p>
+            <div class="vf-error-actions">
+              <button class="primary" id="retryCamera">重试相机</button>
+              <button class="ghost" id="useSystemCamera">用系统相机拍照</button>
+            </div>
+          </div>
+        </div>
+        <p class="photo-tip">演示评估：拍完给出照片的亮度与清晰度参考，不是专业评分。</p>
+        <div class="shutter-row">
+          <p id="shutterHint">对准画面，按下面的快门拍照。</p>
+          <button class="shutter" id="shutterBtn" aria-label="快门"><span></span></button>
+        </div>
+        <input type="file" id="fallbackInput" accept="image/*" capture="environment" hidden>
+      </section>
+
+      <!-- 视频学习首页 -->
+      <section class="screen" id="v-video">
+        <div class="subhead"><button class="back" data-back="home">←</button><h2>视频学习</h2><span class="pill" id="videoCredit">积分 0</span></div>
+        <div id="videoGuard" class="guard">
+          <div class="guard-card">
+            <span class="tag">订阅可用</span>
+            <h3>开通后，把想学的视频拆成能照着练的步骤</h3>
+            <p>先看懂它怎么拍、怎么做，再按练习计划一步步练，保存下来还能接着练。</p>
+            <button class="primary" id="guardSubscribe">模拟开通订阅</button>
+          </div>
+        </div>
+        <div id="videoMain" class="hidden">
+          <button class="dash" id="goUpload"><b>开始拆解</b><small>选一段视频，生成拆解与练习计划</small><span>→</span></button>
+          <button class="dash" id="goSaved"><b>我的学习</b><small>保存过的拆解，随时接着练</small><span>→</span></button>
+          <p class="foot-note">每次拆解扣 1 积分；当前积分 <b id="videoMainCredit">0</b>。</p>
+        </div>
+      </section>
+
+      <!-- 上传 -->
+      <section class="screen" id="v-upload">
+        <div class="subhead"><button class="back" data-back="video">←</button><h2>选择视频</h2></div>
+        <p class="lead">选一段样例看整条流程；或从手机选一段视频，让本机服务真实拆解（每次扣 1 积分）。</p>
+        <label class="dropzone">
+          <input type="file" id="fileInput" accept="video/*" hidden>
+          <span class="drop-ico">＋</span>
+          <b>从手机选择视频</b>
+          <small>MP4 / MOV · 手机需与本机服务同一 Wi-Fi</small>
+        </label>
+        <div class="samples">
+          <button class="sample" data-sample="dance"><span class="thumb dance"></span><span><b>街舞入门</b><small>动作类 · 30 秒</small></span><em>→</em></button>
+          <button class="sample" data-sample="science"><span class="thumb science"></span><span><b>天空为什么是蓝的</b><small>讲解类 · 3 分钟</small></span><em>→</em></button>
+        </div>
+      </section>
+
+      <!-- 进度 -->
+      <section class="screen" id="v-progress">
+        <div class="subhead"><button class="back" id="cancelBtn">←</button><h2>正在拆解</h2></div>
+        <div class="ring-wrap">
+          <div class="ring" id="ring"><b id="ringVal">0</b><small>%</small></div>
+          <p id="stageLabel">排队等待</p>
+          <small id="stageHint">正在准备视频</small>
+        </div>
+        <ul class="stage-list" id="stageList">
+          <li data-s="queued"><i></i>排队等待</li>
+          <li data-s="transcoding"><i></i>处理视频</li>
+          <li data-s="transcribing"><i></i>识别语音</li>
+          <li data-s="analyzing"><i></i>拆解内容</li>
+          <li data-s="summarizing"><i></i>整理练习计划</li>
+        </ul>
+      </section>
+
+      <!-- 结果 -->
+      <section class="screen" id="v-result">
+        <div class="subhead"><button class="back" data-back="video">←</button><h2>拆解结果</h2><span class="pill" id="rType">动作类</span></div>
+        <div class="r-summary" id="rSummary"></div>
+        <div class="r-conf">整体把握 <b id="rConfidence">--</b></div>
+        <div class="card"><div class="card-h">制作拆解</div><p id="rProduction"></p></div>
+        <div class="r-two">
+          <div class="card"><div class="card-h">难度</div><b class="big" id="rDifficulty">--</b><p id="rBasis"></p></div>
+          <div class="card"><div class="card-h">风险提示</div><ul class="risk" id="rRisks"></ul></div>
+        </div>
+        <div class="card"><div class="card-h">动作步骤 / 要点</div><ol class="steps" id="rSteps"></ol></div>
+        <div class="card"><div class="card-h">练习计划</div><ol class="practice" id="rPractice"></ol></div>
+        <div class="r-actions"><button class="primary" id="saveBtn">保存到我的学习</button><button class="ghost" data-back="video">再拆一段</button></div>
+      </section>
+
+      <!-- 我的学习 -->
+      <section class="screen" id="v-saved">
+        <div class="subhead"><button class="back" data-back="video">←</button><h2>我的学习</h2></div>
+        <div id="savedList" class="saved-list"></div>
+        <p class="empty" id="savedEmpty">还没有保存的拆解。去「开始拆解」试试。</p>
+      </section>
+
+      <!-- 我的 -->
+      <section class="screen" id="v-mine">
+        <div class="subhead"><h2>我的</h2></div>
+        <div class="card">
+          <div class="row"><span>会员状态</span><b id="mineSub">未订阅</b></div>
+          <div class="row"><span>拆解积分</span><b id="mineCredits">0</b></div>
+          <div class="row"><span>今日拍照免费已用</span><b id="minePhotoUsed">0 / 3</b></div>
+          <div class="row"><span>广告解锁剩余</span><b id="mineAd">0</b></div>
+        </div>
+        <button class="primary" id="mineSubscribe">切换订阅状态（演示）</button>
+        <button class="ghost" id="mineReset">重置演示数据</button>
+        <p class="foot-note">全部为本地演示数据，只存在本浏览器里。</p>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button data-tab="home" class="active">首页</button>
+      <button data-tab="photo">拍照</button>
+      <button data-tab="video">视频学习</button>
+      <button data-tab="mine">我的</button>
+    </nav>
+  </div>
+
+  <!-- 广告解锁弹层 -->
+  <div class="modal" id="adModal" hidden>
+    <div class="modal-card">
+      <h3>看一段广告，解锁 3 次拍照</h3>
+      <p>演示版：这里会播放一段广告，倒计时结束后解锁。</p>
+      <div class="ad-count" id="adCount">3</div>
+      <button class="primary" id="adStart">播放广告</button>
+    </div>
+  </div>
+
+  <!-- 拍照结果弹层 -->
+  <div class="modal" id="shotModal" hidden>
+    <div class="modal-card shot-card">
+      <div class="shot-preview"><img id="shotImg" alt="刚拍的照片"></div>
+      <div class="shot-meta">
+        <div class="row"><span>文件大小</span><b id="shotSize">--</b></div>
+        <div class="row"><span>拍摄时间</span><b id="shotTime">--</b></div>
+      </div>
+      <div class="shot-quality">
+        <div class="q-item"><span>亮度</span><b id="shotBrightness">--</b><small id="shotBrightnessTip"></small></div>
+        <div class="q-item"><span>清晰度</span><b id="shotSharpness">--</b><small id="shotSharpnessTip"></small></div>
+      </div>
+      <p class="shot-note">以上为演示评估，仅供参考。</p>
+      <div class="shot-actions">
+        <button class="primary" id="shotDownload">下载照片</button>
+        <div class="shot-actions-row">
+          <button class="ghost" id="shotRetake">重拍</button>
+          <button class="ghost" id="shotDone">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

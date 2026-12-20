@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>window.ZP_API_BASE = 'https://d3fd38b88cb3a1.app.lhr.life';</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>智拍 · 视频工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="workbench-editor.css">
+</head>
+<body>
+  <div class="wb-aurora"></div>
+  <div class="wb-app">
+    <header class="wb-top">
+      <div class="wb-toprow">
+        <div class="wb-brand">
+          <span class="wb-logo">智</span>
+          <div class="wb-brandtxt">
+            <input id="wbProjectName" class="wb-name" value="未命名项目" aria-label="项目名" maxlength="24">
+            <small>视频工作台</small>
+          </div>
+        </div>
+        <div class="wb-credit">
+          <b id="wbCredits">12</b>
+          <small>积分 · 演示</small>
+        </div>
+      </div>
+      <nav class="wb-tabs" id="wbTabs" aria-label="阶段"></nav>
+      <div class="wb-prog">
+        <div class="wb-prog-bar"><i id="wbProgressFill"></i></div>
+        <span id="wbProgressText">阶段 1 / 7</span>
+      </div>
+    </header>
+
+    <main id="wbMain">
+      <!-- R1 拆解 -->
+      <section class="wb-stage" data-stage="breakdown">
+        <div class="wb-stagehead">
+          <h2>拆解参考视频</h2>
+          <p>上传一段想学或想仿的视频，先看懂它。</p>
+        </div>
+        <label class="wb-drop" id="wbDrop">
+          <input type="file" id="wbVideoInput" accept="video/*" hidden>
+          <span class="wb-drop-ico">＋</span>
+          <b>选择视频</b>
+          <small>从手机里选一段视频</small>
+        </label>
+        <button class="wb-link" id="wbDemoShortcut" type="button">没有视频？先用演示内容体验</button>
+        <div id="wbVideoCard" class="wb-videocard" hidden></div>
+        <div id="wbAnalyzeBox" class="wb-analyze" hidden></div>
+        <div id="wbBreakdownResult" class="wb-breakdown"></div>
+      </section>
+
+      <!-- R2 对话 -->
+      <section class="wb-stage" data-stage="chat" hidden>
+        <div class="wb-stagehead">
+          <h2>和 AI 聊聊怎么做</h2>
+          <p>围绕这段视频，把下一步问清楚。</p>
+          <span class="wb-badge">演示对话</span>
+        </div>
+        <div class="wb-chatlog" id="wbChatLog"></div>
+        <div class="wb-chips" id="wbChatChips"></div>
+        <form class="wb-chatinput" id="wbChatForm">
+          <input id="wbChatInput" type="text" placeholder="问点什么…" autocomplete="off" maxlength="200">
+          <button type="submit">发送</button>
+        </form>
+        <button class="wb-primary" id="wbChatNext" type="button">下一步：准备素材</button>
+      </section>
+
+      <!-- R3 素材 -->
+      <section class="wb-stage" data-stage="assets" hidden>
+        <div class="wb-stagehead">
+          <h2>准备素材</h2>
+          <p>把要用的图片、片段、音频放进来。</p>
+          <span class="wb-badge ok">本地整理不扣积分</span>
+        </div>
+        <div id="wbSourceAsset"></div>
+        <div class="wb-addrow">
+          <label class="wb-add">＋ 图片<input type="file" id="wbAddImage" accept="image/*" hidden></label>
+          <label class="wb-add">＋ 视频<input type="file" id="wbAddVideo" accept="video/*" hidden></label>
+          <label class="wb-add">＋ 音频<input type="file" id="wbAddAudio" accept="audio/*" hidden></label>
+        </div>
+        <div id="wbMaterials" class="wb-materials"></div>
+        <button class="wb-primary" id="wbAssetsNext" type="button">下一步：挑模板</button>
+      </section>
+
+      <!-- R4 模板 -->
+      <section class="wb-stage" data-stage="template" hidden>
+        <div class="wb-stagehead">
+          <h2>挑一个风格</h2>
+          <p>选好后用它来生成你的视频。</p>
+        </div>
+        <div id="wbTemplates" class="wb-templates"></div>
+        <button class="wb-primary" id="wbTemplateNext" type="button">用这个风格生成</button>
+      </section>
+
+      <!-- R5 生成 -->
+      <section class="wb-stage" data-stage="generate" hidden>
+        <div class="wb-stagehead">
+          <h2>生成候选</h2>
+          <p>看看哪一条更接近你想要的。</p>
+          <span class="wb-badge">演示生成，不扣真实积分</span>
+        </div>
+        <button class="wb-primary" id="wbGenerateBtn" type="button">开始生成</button>
+        <div id="wbCandidates" class="wb-candidates"></div>
+      </section>
+
+      <!-- R6 剪辑 -->
+      <section class="wb-stage" data-stage="edit" hidden>
+        <div class="wb-stagehead">
+          <h2>自己剪</h2>
+          <p>裁剪、字幕、预览，都随你。</p>
+          <span class="wb-badge ok">自剪 / 预览 / 导出 不扣积分</span>
+        </div>
+        <div id="wbEditorNote"></div>
+        <div id="wbEditorMount" class="wb-editor-mount"></div>
+        <div class="wb-rowbtns">
+          <button class="wb-ghost" id="wbEditToGenerate" type="button">返回生成</button>
+          <button class="wb-primary" id="wbEditToRevise" type="button">去提修改意见</button>
+        </div>
+      </section>
+
+      <!-- R7 修改 -->
+      <section class="wb-stage" data-stage="revise" hidden>
+        <div class="wb-stagehead">
+          <h2>还想改哪里</h2>
+          <p>写下意见，或转回自己剪。</p>
+        </div>
+        <div id="wbRevisions" class="wb-revisions"></div>
+        <form id="wbReviseForm" class="wb-reviseform">
+          <textarea id="wbReviseInput" placeholder="写下你的修改意见…" maxlength="300"></textarea>
+          <button type="submit" class="wb-primary">记录修改意见</button>
+        </form>
+        <div class="wb-rowbtns">
+          <button class="wb-primary" id="wbReviseSelf" type="button">自己剪（免费）</button>
+          <button class="wb-ghost" id="wbReviseRegen" type="button">重新生成（演示）</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="wb-toast" id="wbToast"></div>
+  </div>
+
+  <script src="workbench-editor.js"></script>
+  <script src="workbench.js"></script>
+</body>
+</html>
