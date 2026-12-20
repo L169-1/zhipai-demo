@@ -2,9 +2,10 @@
 // 真实链路：模板静态姿态检测 → 相机预览 → 实时姿态匹配 → 稳定快门 → 参数建议。
 // 依赖：@mediapipe/tasks-vision（PoseLandmarker）。所有匹配/提示均由真实关键点与画面亮度计算，无假数据。
 // 集中可调参数（阈值、稳定窗口、权重等）见 CONFIG。
-const VISION_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/vision_bundle.mjs";
-const WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/wasm";
-const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+// 资源已随站点静态托管，避免外网 CDN/模型地址在比赛现场不可用。
+const VISION_URL = "./photo-guide-assets/vision_bundle.mjs";
+const WASM_URL = "./photo-guide-assets/wasm";
+const MODEL_URL = "./photo-guide-assets/pose_landmarker_lite.task";
 
 const CONFIG = {
   READY_SCORE: 80,        // 可拍门槛（0-100）
