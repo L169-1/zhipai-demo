@@ -562,7 +562,7 @@
         const fd = new FormData();
         fd.append("file", file, file.name || "video.mp4");
         fd.append("title", file.name || "手机上传视频");
-        fd.append("type", "action");
+        // 不预设视频类型，交给服务端按真实音画内容判断。
         const resp = await fetch(API_BASE + "/api/video/analyze", { method: "POST", body: fd, signal: controller ? controller.signal : undefined });
         const data = await resp.json().catch(() => null);
         if (!resp.ok || !data || data.ok !== true || !data.result || !data.result.breakdown) {
@@ -575,12 +575,13 @@
         if (timer) clearTimeout(timer);
       }
     } catch (err) {
-      project.breakdown = buildMockBreakdown();
-      project.breakdownSource = "mock";
+      // 不拿内置内容冒充上传视频的拆解结果；演示内容只能由用户主动点击“演示内容”加载。
+      project.breakdown = null;
+      project.breakdownSource = null;
       const msg = err && err.name === "AbortError"
-        ? "读取超时，已先用演示内容，你可以继续体验。"
-        : "暂时没连上拆解服务，已先用演示内容，你可以继续体验。";
-      setAnalysis("error", 100, msg);
+        ? "读取超时，请检查视频分析服务后重试。"
+        : "暂时没连上视频分析服务，请稍后重试。";
+      setAnalysis("error", 0, msg);
     } finally {
       clearInterval(anim);
       persist();

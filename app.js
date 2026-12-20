@@ -565,7 +565,7 @@
       const fd = new FormData();
       fd.append("file", file, file.name || "video.mp4");
       fd.append("title", file.name || "手机上传视频");
-      fd.append("type", "action");
+      // 不预设视频类型，交给服务端按真实音画内容判断。
       const resp = await fetch(API_BASE + "/api/video/analyze", { method: "POST", body: fd });
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.ok !== true || !data.result || !data.result.breakdown) {
@@ -579,14 +579,10 @@
       }, 300);
     } catch (err) {
       stopProgress();
-      // 失败退还积分；静态托管或服务不可达时用内置演示内容，保证页面仍可走完整流程。
+      // 失败退还积分；不拿任何内置内容冒充你的视频拆解结果。
       S.credits += 1; persist(); refresh();
-      updateRing(100);
-      setTimeout(() => {
-        renderResult(MOCK.dance, (file.name || "手机上传视频").replace(/\.[^.]+$/, "") + "（演示数据）");
-        showView("result");
-        toast("视频服务暂未连接，先用演示内容（积分已退回）");
-      }, 300);
+      showView("upload");
+      toast("这段视频没拆解成功：视频分析服务未连接或返回错误（积分已退回，请稍后重试）", 3600);
     }
   }
 
