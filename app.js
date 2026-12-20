@@ -579,10 +579,14 @@
       }, 300);
     } catch (err) {
       stopProgress();
-      // 失败退还积分
+      // 失败退还积分；静态托管或服务不可达时用内置演示内容，保证页面仍可走完整流程。
       S.credits += 1; persist(); refresh();
-      showView("upload");
-      toast("拆解失败：" + (err && err.message ? err.message : "网络异常") + "（积分已退回）");
+      updateRing(100);
+      setTimeout(() => {
+        renderResult(MOCK.dance, (file.name || "手机上传视频").replace(/\.[^.]+$/, "") + "（演示数据）");
+        showView("result");
+        toast("视频服务暂未连接，先用演示内容（积分已退回）");
+      }, 300);
     }
   }
 
