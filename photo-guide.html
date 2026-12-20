@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>智拍 · 拍照指导（真实版 Beta）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="photo-guide.css">
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="index.html" aria-label="返回首页">←</a>
+      <div class="brand"><span class="logo">智</span><span>拍照指导</span><span class="chip">真实版 Beta</span></div>
+      <span class="stage-pill loading" id="stagePill">准备中…</span>
+    </header>
+
+    <main class="pg-main">
+      <!-- ① 模板 -->
+      <section class="card">
+        <div class="card-h">① 上传模板照片</div>
+        <label class="dropzone" id="tplDrop">
+          <input type="file" id="tplInput" accept="image/*" hidden>
+          <span class="drop-ico">＋</span>
+          <b>选一张想模仿的照片</b>
+          <small>尽量选人物清晰、光线正常的照片</small>
+        </label>
+        <div class="tpl-preview hidden" id="tplPreview">
+          <div class="tpl-figure">
+            <img id="tplImg" alt="模板照片">
+            <canvas id="tplCanvas"></canvas>
+          </div>
+          <div class="tpl-result" id="tplResult"></div>
+        </div>
+      </section>
+
+      <!-- ② 参数建议 -->
+      <section class="card">
+        <div class="card-h">② 相机参数建议</div>
+        <div class="param-empty" id="paramEmpty">上传模板后，这里会按模板的明暗给出相机参数建议。</div>
+        <div class="param-list hidden" id="paramList"></div>
+        <p class="param-note hidden" id="paramNote">标「可一键写入」的项可以尝试自动设置，其余请按建议手动调整。</p>
+      </section>
+
+      <!-- ③ 实时相机 -->
+      <section class="capture">
+        <div class="viewfinder" id="viewfinder">
+          <video id="pgVideo" class="vf-video" playsinline autoplay muted></video>
+          <canvas id="overlay" class="vf-overlay"></canvas>
+          <div class="vf-grid"></div>
+          <div class="vf-top"><span class="dot-live" id="vfDot"></span><span id="camStatus">正在打开相机…</span></div>
+          <div class="vf-guide" id="guideText">把人物放进画面，跟着提示调整</div>
+          <div class="vf-match" id="matchRing">
+            <div class="ring-inner"><b id="matchVal">--</b><small>匹配度</small></div>
+          </div>
+          <div class="vf-loading" id="camLoading">
+            <span class="spinner"></span>
+            <p>正在准备相机与姿势识别…</p>
+          </div>
+          <div class="vf-error hidden" id="camError">
+            <div class="vf-error-ico">📷</div>
+            <h3 id="camErrorTitle">相机打不开</h3>
+            <p id="camErrorMsg">这里会说明原因和处理办法。</p>
+            <button class="primary" id="retryBtn">重试</button>
+          </div>
+        </div>
+        <div class="shutter-row">
+          <p id="shutterHint">对准画面，跟着提示调整姿势。</p>
+          <button class="shutter" id="shutterBtn" aria-label="快门"><span></span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 照片预览 -->
+  <div class="modal" id="shotModal" hidden>
+    <div class="modal-card shot-card">
+      <div class="shot-preview"><img id="shotImg" alt="刚拍的照片"></div>
+      <p class="shot-note" id="shotNote">已生成照片，可下载。</p>
+      <div class="shot-actions">
+        <a class="primary" id="shotDownload" download="zhipai-photo.jpg">下载照片</a>
+        <div class="shot-actions-row">
+          <button class="ghost" id="shotRetake">继续拍</button>
+          <a class="ghost" href="index.html">返回首页</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="photo-guide.js"></script>
+</body>
+</html>
